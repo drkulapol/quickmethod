@@ -59,14 +59,6 @@
   .eyebrow{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 6px;}
   h1{font-size:25px; font-weight:800; margin:0 0 6px; letter-spacing:-.01em;}
   .sub{color:var(--text-secondary); font-size:14px; margin:0; line-height:1.6;}
-  .hdr-nav{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0;}
-  .hdr-link{
-    font:inherit; font-size:12.5px; font-weight:600; color:var(--text-secondary); background:var(--surface-2);
-    border:1px solid var(--border); border-radius:999px; padding:7px 14px; text-decoration:none;
-    display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
-  }
-  .hdr-link:hover{background:var(--surface-1); color:var(--text-primary); border-color:var(--accent);}
-  .hdr-link-current{background:var(--rev-soft); color:var(--accent); border-color:var(--rev-tint); cursor:default;}
 
   .panel{
     background:var(--surface-1); border:1px solid var(--border); border-radius:14px;
@@ -249,17 +241,20 @@
   }
 </style>
 
+<!-- ===== DRK nav (เหมือนกันทุก repo) : วางไว้ต่อจาก <body> ทันที ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style id="drk-nav-css">.drk-nav{all:initial;display:block;position:relative;z-index:1000;background:#ffffff;border-bottom:1px solid #dbe3df;box-shadow:0 1px 2px rgba(24,35,31,.04);font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.4}.drk-nav *{box-sizing:border-box;font-family:inherit}.drk-nav .drk-in{max-width:1180px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}.drk-nav .drk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:5px 0}.drk-nav .drk-row+.drk-row{border-top:1px dashed #dbe3df}.drk-nav .drk-brand{flex:0 0 auto;min-width:10.5em;font-weight:700;font-size:13.5px;color:#1f6f5c;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.drk-nav .drk-brand::before{content:"";width:4px;height:16px;border-radius:2px;background:#1f6f5c}.drk-nav .drk-links{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 0}.drk-nav a{font-size:13.5px;color:#18231f;text-decoration:none;padding:4px 11px;border-radius:999px;border:1px solid #dbe3df;background:#ffffff;white-space:nowrap;font-weight:400;transition:border-color .15s,color .15s,background .15s}.drk-nav a:hover{border-color:#1f6f5c;color:#1f6f5c;background:#f1f7f4}.drk-nav a:focus-visible{outline:2px solid #1f6f5c;outline-offset:2px}.drk-nav a[aria-current="page"]{background:#1f6f5c;border-color:#1f6f5c;color:#ffffff;font-weight:600}@media (max-width:640px){.drk-nav .drk-brand{min-width:0;flex-basis:100%}}@media (prefers-reduced-motion:reduce){.drk-nav a{transition:none}}</style>
+<nav class="drk-nav" aria-label="เมนูระบบงานประกัน"><div class="drk-in"><div class="drk-row"><span class="drk-brand">ตรวจสอบลูกหนี้รายตัว</span><div class="drk-links"><a href="https://drkulapol.github.io/opofc/index.html" data-repo="opofc">ลูกหนี้ OP เบิกได้</a><a href="https://drkulapol.github.io/ipofc/index.html" data-repo="ipofc">ลูกหนี้ IPD เบิกได้</a><a href="https://drkulapol.github.io/ipuc/index.html" data-repo="ipuc">ลูกหนี้ IPD UC</a><a href="https://drkulapol.github.io/check-op-uc/index.html" data-repo="check-op-uc">ลูกหนี้ OP UC ON TOP</a><a href="https://drkulapol.github.io/opstp/index.html" data-repo="opstp">ลูกหนี้ OP STP</a><a href="https://drkulapol.github.io/ipstp/index.html" data-repo="ipstp">ลูกหนี้ IP STP</a><a href="https://drkulapol.github.io/oplgo/index.html" data-repo="oplgo">ลูกหนี้ OP LGO</a><a href="https://drkulapol.github.io/iplgo/index.html" data-repo="iplgo">ลูกหนี้ IP LGO</a></div></div><div class="drk-row"><span class="drk-brand">ข้อมูลกองทุนย่อย</span><div class="drk-links"><a href="https://drkulapol.github.io/tb/index.html" data-repo="tb">คัดกรอง CXR TB</a><a href="https://drkulapol.github.io/auditopd/index.html" data-repo="auditopd">ตรวจสอบ OPD OFC LGO</a><a href="https://drkulapol.github.io/dm-remission/index.html" data-repo="dm-remission">DM remission</a><a href="https://drkulapol.github.io/gdm/index.html" data-repo="gdm">GDM ฝากครรภ์</a></div></div><div class="drk-row"><span class="drk-brand">Monitor ผลงานปี 70</span><div class="drk-links"><a href="https://drkulapol.github.io/planfin70/" data-repo="planfin70">Planfin ปี 2570</a><a href="https://drkulapol.github.io/mishos-rh1/" data-repo="mishos-rh1">MISHOS เขตสุขภาพที่ 1</a><a href="https://drkulapol.github.io/cmi-rh1/index.html" data-repo="cmi-rh1">CMI เขตสุขภาพที่ 1</a></div></div></div></nav>
+<script>(function(){var nav=document.querySelector(".drk-nav");if(!nav)return;var s=(location.pathname.split("/")[1]||"").toLowerCase(),n=nav.querySelectorAll("a[data-repo]"),hit=null;for(var i=0;i<n.length;i++)if(n[i].getAttribute("data-repo")===s)hit=n[i];if(hit){for(var j=0;j<n.length;j++)n[j].removeAttribute("aria-current");hit.setAttribute("aria-current","page");}
+/* ให้แถบชิดขอบจอเหมือนกันทุกเว็บ ไม่ว่า body ของแต่ละเว็บจะมี margin/padding เท่าไร */
+if(nav.parentElement===document.body){var b=getComputedStyle(document.body),f=function(p){return(parseFloat(b["margin"+p])||0)+(parseFloat(b["padding"+p])||0)},t=f("Top"),l=f("Left"),r=f("Right");nav.style.margin="-"+t+"px -"+r+"px "+t+"px -"+l+"px";}})();</script>
+<!-- ===== /DRK nav ===== -->
+
 <div class="wrap">
   <header>
     <p class="eyebrow">Quick Method · กองเศรษฐกิจสุขภาพ</p>
     <h1>แดชบอร์ดวิเคราะห์รายรับ–รายจ่าย โรงพยาบาล เขตสุขภาพที่ 1</h1>
     <p class="sub" id="metaLine">กำลังโหลดข้อมูล…</p>
-    <nav class="hdr-nav" aria-label="แดชบอร์ดวิเคราะห์อื่นของเขตสุขภาพที่ 1">
-      <a class="hdr-link" href="https://drkulapol.github.io/planfin-analysis/" target="_blank" rel="noopener">วิเคราะห์ Planfin เขต 1</a>
-      <a class="hdr-link" href="https://drkulapol.github.io/mishos-rh1/" target="_blank" rel="noopener">วิเคราะห์ รายรับรายกองทุน เขต 1</a>
-      <a class="hdr-link" href="https://drkulapol.github.io/quickmethod/dashboard.html" target="_blank" rel="noopener">วิเคราะห์ รายรับ-จ่ายทางบัญชี เขต 1</a>
-      <a class="hdr-link" href="https://drkulapol.github.io/cmi-rh1/index.html" target="_blank" rel="noopener">วิเคราะห์ CMI รายโรค/กลุ่ม ADJRW &lt; 0.5 เขต 1</a>
-    </nav>
   </header>
 
   <div id="app"><div class="loading">กำลังโหลดข้อมูลทางการเงิน…</div></div>
