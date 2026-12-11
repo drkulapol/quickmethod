@@ -285,11 +285,11 @@
     {id:9, label:"MOE (กองเศรษฐ)"}
   ];
   var LEVELS = ['A','S','M1','M2','F1','F2','F3'];
-  var FY_YEARS = ['2568','2569'];   // fiscal years loaded into YEARS_DATA — order = display order everywhere
+  var FY_YEARS = ['2568','2569','2570'];   // fiscal years loaded into YEARS_DATA — order = display order everywhere
 
   var STATE = {
     tab: 1,
-    year: '2569',                 // selected fiscal year for tabs 1-10 — "2568" | "2569" (Tab8 always shows both)
+    year: '2569',                 // selected fiscal year for tabs 1-10 — "2568" | "2569" | "2570" (2570 so far has only ต.ค./พ.ย. 2569, from งบทดลอง directly since Q5317.mdb stopped being produced — see FILE_BY_YEAR)
     filterMode: "filter",       // "filter" | "manual"
     province: "น่าน", level: "F2", group: "",
     manualSet: {},               // orgId -> true
@@ -658,8 +658,13 @@
      approach already used by Tab8's cutoffPeriod logic — since a still-running fiscal year never lines
      up month-for-month against a completed one. */
   function otherYear(){
+    // With 3+ fiscal years loaded, "the other year" means the ADJACENT one (nearest by numeric
+    // distance, ties broken toward the earlier year) — not just the first non-current entry in
+    // FY_YEARS — so viewing 2570 compares against 2569, not 2568.
     var others = FY_YEARS.filter(function(y){ return y!==STATE.year; });
-    return others.length ? others[0] : null;
+    if(!others.length) return null;
+    others.sort(function(a,b){ return Math.abs(Number(a)-Number(STATE.year)) - Math.abs(Number(b)-Number(STATE.year)); });
+    return others[0];
   }
   function periodIndexIn(periodsArr, key){
     var idx = -1;
@@ -1486,19 +1491,33 @@
       var b=e.target.closest('button'); if(!b) return;
       var newYear = b.dataset.v;
       if(newYear===STATE.year) return;
-      if(!YEARS_DATA[newYear]){
-        showToast(YEAR_LOAD_STATE[newYear]==='error'
-          ? 'โหลดข้อมูลปีงบ '+newYear+' ไม่สำเร็จ — ลองรีเฟรชหน้าเว็บอีกครั้ง'
-          : 'ข้อมูลปีงบ '+newYear+' กำลังโหลดอยู่ — กรุณารอสักครู่แล้วลองใหม่');
+      function activateYear(){
+        STATE.year = newYear;
+        DATA = YEARS_DATA[STATE.year];
+        updateMetaFooter();
+        var keepTab = (STATE.tab>=1 && STATE.tab<=10) ? STATE.tab : 1;
+        STATE.tab = keepTab;
+        buildControls();
+        switchTab(keepTab);
+      }
+      if(YEARS_DATA[newYear]){ activateYear(); return; }
+      if(YEAR_LOAD_STATE[newYear]==='loading'){
+        showToast('ข้อมูลปีงบ '+newYear+' กำลังโหลดอยู่ — กรุณารอสักครู่แล้วลองใหม่');
         return;
       }
-      STATE.year = newYear;
-      DATA = YEARS_DATA[STATE.year];
-      updateMetaFooter();
-      var keepTab = (STATE.tab>=1 && STATE.tab<=10) ? STATE.tab : 1;
-      STATE.tab = keepTab;
-      buildControls();
-      switchTab(keepTab);
+      // Not fetched at startup (only the nearest adjacent year is auto-loaded — see secondaryYear
+      // below) and not already in flight — e.g. clicking straight to a 3rd loaded fiscal year.
+      // Fetch it on demand now instead of leaving the button permanently unusable.
+      YEAR_LOAD_STATE[newYear] = 'loading';
+      showToast('กำลังโหลดข้อมูลปีงบ '+newYear+'…');
+      loadYearData(newYear).then(function(j){
+        ingestYearData(newYear, j);
+        activateYear();
+        renderActiveTab();
+      }).catch(function(err){
+        YEAR_LOAD_STATE[newYear] = 'error';
+        showToast('โหลดข้อมูลปีงบ '+newYear+' ไม่สำเร็จ — ลองรีเฟรชหน้าเว็บอีกครั้ง');
+      });
     });
 
     document.getElementById('filterModeSeg').addEventListener('click', function(e){
@@ -3136,7 +3155,7 @@
     });
   }
 
-  var FILE_BY_YEAR = {'2569':'dashboard_data.json', '2568':'dashboard_data_2568.json'};
+  var FILE_BY_YEAR = {'2569':'dashboard_data.json', '2568':'dashboard_data_2568.json', '2570':'dashboard_data_2570.json'};
   var YEAR_LOAD_STATE = {}; // year -> 'loading' | 'ready' | 'error'
 
   // A "standalone" build of this file has each year's dataset embedded directly in the page, inside
@@ -3169,7 +3188,7 @@
   // of taking down the whole page (Tab8 already shows "กำลังโหลดข้อมูลปีเปรียบเทียบ…" until both
   // years are present; valForOtherYear already returns null — blank cell — when a year isn't loaded).
   var primaryYear = STATE.year;
-  var secondaryYear = FY_YEARS.filter(function(y){ return y!==primaryYear; })[0];
+  var secondaryYear = otherYear(); // nearest adjacent year to primaryYear (STATE.year===primaryYear here)
 
   YEAR_LOAD_STATE[primaryYear] = 'loading';
   loadYearData(primaryYear).then(function(j){
